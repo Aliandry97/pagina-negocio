@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSolve VE — Soluciones Digitales | Anthony Polanco</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#fff;}
+nav{background:#fff;border-bottom:1px solid #e8eaf6;padding:0.8rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+.nav-logo{font-size:1.2rem;font-weight:600;color:#1a237e;display:flex;align-items:center;gap:8px;}
+.nav-links{display:flex;gap:1.5rem;list-style:none;}
+.nav-links a{font-size:13px;color:#546e7a;text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:#1565c0;}
+.btn-nav{background:linear-gradient(135deg,#1565c0,#0288d1);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;}
+@media(max-width:768px){.nav-links{display:none;}}
+.hero{background:linear-gradient(135deg,#1a237e 0%,#1565c0 60%,#0288d1 100%);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(255,255,255,0.06) 0%,transparent 50%),radial-gradient(circle at 70% 30%,rgba(255,255,255,0.04) 0%,transparent 40%);}
+.hero-content{position:relative;z-index:1;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border-radius:20px;padding:5px 16px;font-size:12px;color:#fff;margin-bottom:1.2rem;}
+.hero h1{font-size:2.4rem;font-weight:600;color:#fff;margin-bottom:1rem;line-height:1.3;}
+.hero h1 span{color:#64b5f6;}
+.hero p{font-size:1rem;color:rgba(255,255,255,0.8);max-width:520px;margin:0 auto 2rem;line-height:1.7;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-white{background:#fff;color:#1565c0;border:none;border-radius:10px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer;}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.5);border-radius:10px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer;}
+.hero-stats{display:flex;gap:2rem;justify-content:center;margin-top:3rem;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat-val{font-size:1.8rem;font-weight:600;color:#fff;}
+.hero-stat-lbl{font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;}
+section{padding:3.5rem 2rem;max-width:900px;margin:0 auto;}
+.section-badge{display:inline-block;background:#e3f2fd;color:#1565c0;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600;margin-bottom:0.8rem;}
+.section-title{font-size:1.7rem;font-weight:600;color:#1a237e;margin-bottom:0.5rem;}
+.section-sub{font-size:14px;color:#78909c;line-height:1.7;max-width:520px;margin-bottom:2rem;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.service-card{background:#f8f9ff;border:1.5px solid #e8eaf6;border-radius:14px;padding:1.5rem;transition:all 0.2s;}
+.service-card:hover{border-color:#1565c0;background:#e3f2fd;transform:translateY(-4px);}
+.service-icon{width:44px;height:44px;background:linear-gradient(135deg,#1565c0,#0288d1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;margin-bottom:1rem;}
+.service-title{font-size:14px;font-weight:600;color:#1a237e;margin-bottom:6px;}
+.service-desc{font-size:12px;color:#78909c;line-height:1.6;}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;}
+.step{text-align:center;padding:1.5rem 1rem;}
+.step-num{width:44px;height:44px;background:linear-gradient(135deg,#1565c0,#0288d1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:600;color:#fff;margin:0 auto 1rem;}
+.step-title{font-size:13px;font-weight:600;color:#1a237e;margin-bottom:6px;}
+.step-desc{font-size:12px;color:#78909c;line-height:1.5;}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.testimonial{background:#f8f9ff;border:1.5px solid #e8eaf6;border-radius:14px;padding:1.2rem;}
+.test-text{font-size:13px;color:#37474f;line-height:1.7;margin-bottom:1rem;font-style:italic;}
+.test-author{display:flex;align-items:center;gap:8px;}
+.test-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1565c0,#0288d1);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:600;}
+.test-name{font-size:13px;font-weight:600;color:#1a237e;}
+.test-role{font-size:11px;color:#90a4ae;}
+.stars{color:#ffa000;font-size:12px;margin-bottom:8px;}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.price-card{background:#f8f9ff;border:1.5px solid #e8eaf6;border-radius:14px;padding:1.5rem;text-align:center;transition:all 0.2s;}
+.price-card.featured{background:linear-gradient(135deg,#1565c0,#0288d1);border-color:transparent;}
+.price-label{font-size:12px;font-weight:600;margin-bottom:0.5rem;}
+.price-card:not(.featured) .price-label{color:#1565c0;}
+.price-card.featured .price-label{color:rgba(255,255,255,0.8);}
+.price-val{font-size:2rem;font-weight:600;margin-bottom:0.3rem;}
+.price-card:not(.featured) .price-val{color:#1a237e;}
+.price-card.featured .price-val{color:#fff;}
+.price-period{font-size:12px;margin-bottom:1rem;}
+.price-card:not(.featured) .price-period{color:#90a4ae;}
+.price-card.featured .price-period{color:rgba(255,255,255,0.7);}
+.price-features{list-style:none;margin-bottom:1.2rem;text-align:left;}
+.price-features li{font-size:12px;padding:5px 0;display:flex;align-items:center;gap:6px;}
+.price-card:not(.featured) .price-features li{color:#546e7a;}
+.price-card.featured .price-features li{color:rgba(255,255,255,0.9);}
+.check-icon{color:#2e7d32;flex-shrink:0;}
+.price-card.featured .check-icon{color:#b2dfdb;}
+.btn-price{width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;}
+.price-card:not(.featured) .btn-price{background:linear-gradient(135deg,#1565c0,#0288d1);color:#fff;}
+.price-card.featured .btn-price{background:#fff;color:#1565c0;}
+.contact-section{background:linear-gradient(135deg,#1a237e,#0288d1);padding:3rem 2rem;text-align:center;}
+.contact-section h2{font-size:1.6rem;font-weight:600;color:#fff;margin-bottom:0.5rem;}
+.contact-section p{font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:2rem;}
+.contact-form{background:rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;max-width:500px;margin:0 auto;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+.contact-form input,.contact-form textarea{width:100%;padding:10px 14px;font-size:13px;border:1.5px solid rgba(255,255,255,0.3);border-radius:8px;background:rgba(255,255,255,0.15);color:#fff;outline:none;font-family:'Inter',sans-serif;}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,0.6);}
+.contact-form textarea{resize:vertical;min-height:80px;margin-bottom:8px;}
+.btn-contact{width:100%;padding:12px;background:#fff;color:#1565c0;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;}
+.msg-success{background:rgba(255,255,255,0.2);border-radius:8px;padding:10px;font-size:13px;color:#fff;margin-top:8px;display:none;}
+footer{background:#1a237e;padding:1.5rem 2rem;text-align:center;}
+.footer-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto;}
+.footer-logo{font-size:14px;font-weight:600;color:#fff;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.5);}
+.footer-links{display:flex;gap:1rem;}
+.footer-links a{font-size:12px;color:rgba(255,255,255,0.6);text-decoration:none;}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo"><i class="ti ti-code"></i> TechSolve VE</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="btn-nav" onclick="document.getElementById('contacto').scrollIntoView()">Cotizar proyecto</button>
+</nav>
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="ti ti-map-pin"></i> Venezuela · Trabajo remoto mundial</div>
+    <h1>Soluciones digitales que <span>hacen crecer</span> tu negocio</h1>
+    <p>Desarrollo de sistemas web, aplicaciones, inventarios y soporte técnico IT. Entregamos proyectos funcionales, modernos y a tu medida.</p>
+    <div class="hero-btns">
+      <button class="btn-white" onclick="document.getElementById('servicios').scrollIntoView()"><i class="ti ti-rocket"></i> Ver servicios</button>
+      <button class="btn-outline" onclick="document.getElementById('contacto').scrollIntoView()"><i class="ti ti-message"></i> Hablar con nosotros</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">50+</div><div class="hero-stat-lbl">Proyectos entregados</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">98%</div><div class="hero-stat-lbl">Clientes satisfechos</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">24h</div><div class="hero-stat-lbl">Tiempo de respuesta</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">5★</div><div class="hero-stat-lbl">Calificación promedio</div></div>
+    </div>
+  </div>
+</div>
+<section id="servicios">
+  <div class="section-badge">Servicios</div>
+  <div class="section-title">¿Qué podemos hacer por ti?</div>
+  <div class="section-sub">Ofrecemos soluciones tecnológicas completas para negocios de todos los tamaños en Venezuela y el mundo.</div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon"><i class="ti ti-world"></i></div><div class="service-title">Desarrollo web</div><div class="service-desc">Páginas web modernas, rápidas y optimizadas para móviles y escritorio.</div></div>
+    <div class="service-card"><div class="service-icon"><i class="ti ti-shopping-cart"></i></div><div class="service-title">Sistemas de inventario</div><div class="service-desc">Control total de productos, ventas y stock en tiempo real con tasa de cambio.</div></div>
+    <div class="service-card"><div class="service-icon"><i class="ti ti-users"></i></div><div class="service-title">CRM de clientes</div><div class="service-desc">Gestión de clientes, citas e historial de servicios en un solo lugar.</div></div>
+    <div class="service-card"><div class="service-icon"><i class="ti ti-network"></i></div><div class="service-title">Redes y soporte IT</div><div class="service-desc">Instalación, configuración y mantenimiento de redes y equipos.</div></div>
+    <div class="service-card"><div class="service-icon"><i class="ti ti-robot"></i></div><div class="service-title">Integración con IA</div><div class="service-desc">Chatbots y asistentes inteligentes para automatizar la atención al cliente.</div></div>
+    <div class="service-card"><div class="service-icon"><i class="ti ti-chart-bar"></i></div><div class="service-title">Dashboards</div><div class="service-desc">Paneles de control con gráficos y estadísticas en tiempo real.</div></div>
+  </div>
+</section>
+<div style="background:#f8f9ff;padding:0.5rem 0;">
+<section id="proceso">
+  <div class="section-badge">Proceso</div>
+  <div class="section-title">¿Cómo trabajamos?</div>
+  <div class="section-sub">Un proceso simple y transparente para entregar tu proyecto a tiempo.</div>
+  <div class="process-steps">
+    <div class="step"><div class="step-num">1</div><div class="step-title">Consulta inicial</div><div class="step-desc">Analizamos tu necesidad y definimos el alcance del proyecto.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-title">Propuesta</div><div class="step-desc">Te enviamos presupuesto detallado y tiempo de entrega.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-title">Desarrollo</div><div class="step-desc">Construimos tu solución con actualizaciones constantes.</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-title">Entrega y soporte</div><div class="step-desc">Entregamos el proyecto y brindamos soporte post-entrega.</div></div>
+  </div>
+</section>
+</div>
+<section>
+  <div class="section-badge">Testimonios</div>
+  <div class="section-title">Lo que dicen nuestros clientes</div>
+  <div class="section-sub">Clientes satisfechos en Venezuela y Latinoamérica.</div>
+  <div class="testimonials">
+    <div class="testimonial"><div class="stars">★★★★★</div><div class="test-text">"El sistema de inventario transformó mi negocio. Ahora controlo todo desde el celular en tiempo real."</div><div class="test-author"><div class="test-avatar">MG</div><div><div class="test-name">María González</div><div class="test-role">Dueña de abasto · Valencia</div></div></div></div>
+    <div class="testimonial"><div class="stars">★★★★★</div><div class="test-text">"La página web que me hicieron es moderna y profesional. Mis clientes la aman y mis ventas subieron."</div><div class="test-author"><div class="test-avatar">CR</div><div><div class="test-name">Carlos Rodríguez</div><div class="test-role">Emprendedor · Caracas</div></div></div></div>
+    <div class="testimonial"><div class="stars">★★★★★</div><div class="test-text">"Excelente trabajo, muy profesional y entregó antes de tiempo. Definitivamente volvería a contratar."</div><div class="test-author"><div class="test-avatar">AM</div><div><div class="test-name">Ana Martínez</div><div class="test-role">Gerente · Maracaibo</div></div></div></div>
+  </div>
+</section>
+<div style="background:#f8f9ff;padding:0.5rem 0;">
+<section id="precios">
+  <div class="section-badge">Precios</div>
+  <div class="section-title">Planes accesibles para tu negocio</div>
+  <div class="section-sub">Precios en USD. Sin costos ocultos.</div>
+  <div class="pricing-grid">
+    <div class="price-card"><div class="price-label">Básico</div><div class="price-val">$80</div><div class="price-period">pago único</div><ul class="price-features"><li><i class="ti ti-check check-icon"></i> Página web informativa</li><li><i class="ti ti-check check-icon"></i> Diseño responsive</li><li><i class="ti ti-check check-icon"></i> Formulario de contacto</li><li><i class="ti ti-check check-icon"></i> Soporte 30 días</li></ul><button class="btn-price" onclick="document.getElementById('contacto').scrollIntoView()">Cotizar</button></div>
+    <div class="price-card featured"><div class="price-label">⭐ Profesional</div><div class="price-val">$200</div><div class="price-period">pago único</div><ul class="price-features"><li><i class="ti ti-check check-icon"></i> Sistema de inventario</li><li><i class="ti ti-check check-icon"></i> Panel de administrador</li><li><i class="ti ti-check check-icon"></i> Tasa de cambio automática</li><li><i class="ti ti-check check-icon"></i> Reportes y alertas</li><li><i class="ti ti-check check-icon"></i> Soporte 90 días</li></ul><button class="btn-price" onclick="document.getElementById('contacto').scrollIntoView()">Cotizar</button></div>
+    <div class="price-card"><div class="price-label">Empresarial</div><div class="price-val">$400</div><div class="price-period">pago único</div><ul class="price-features"><li><i class="ti ti-check check-icon"></i> Todo lo profesional</li><li><i class="ti ti-check check-icon"></i> CRM de clientes</li><li><i class="ti ti-check check-icon"></i> Dashboard con gráficos</li><li><i class="ti ti-check check-icon"></i> Chatbot con IA</li><li><i class="ti ti-check check-icon"></i> Soporte 1 año</li></ul><button class="btn-price" onclick="document.getElementById('contacto').scrollIntoView()">Cotizar</button></div>
+  </div>
+</section>
+</div>
+<div class="contact-section" id="contacto">
+  <h2>¿Listo para empezar tu proyecto?</h2>
+  <p>Escríbenos y te respondemos en menos de 24 horas</p>
+  <div class="contact-form">
+    <div class="form-row"><input id="cf-nombre" placeholder="Tu nombre"><input id="cf-email" placeholder="Tu correo"></div>
+    <input id="cf-asunto" placeholder="¿Qué necesitas?" style="margin-bottom:8px;">
+    <textarea id="cf-mensaje" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+    <button class="btn-contact" onclick="enviarContacto()"><i class="ti ti-send"></i> Enviar mensaje</button>
+    <div class="msg-success" id="contact-msg"><i class="ti ti-check"></i> ¡Mensaje enviado! Te contactaremos pronto.</div>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo"><i class="ti ti-code"></i> TechSolve VE</div>
+    <div class="footer-copy">© 2026 Anthony Polanco · Venezuela</div>
+    <div class="footer-links"><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></div>
+  </div>
+</footer>
+<script>
+function enviarContacto(){
+  const nombre=document.getElementById('cf-nombre').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  if(!nombre||!email){alert('Por favor completa nombre y correo');return;}
+  ['cf-nombre','cf-email','cf-asunto','cf-mensaje'].forEach(id=>document.getElementById(id).value='');
+  const msg=document.getElementById('contact-msg');msg.style.display='block';setTimeout(()=>msg.style.display='none',4000);
+}
+</script>
+</body>
+</html>
